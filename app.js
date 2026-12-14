@@ -1465,3 +1465,15 @@ function initUI(){
 if (typeof document !== 'undefined'){
   document.addEventListener('DOMContentLoaded', initUI);
 }
+
+/* Accessibility: tell screen-reader users when a link opens in a new tab (UW accessible-content guidance; WCAG 3.2.5). */
+if (typeof document !== 'undefined'){
+  document.addEventListener('DOMContentLoaded', function(){
+    document.querySelectorAll('a[target="_blank"]').forEach(function(a){
+      var lbl = a.getAttribute('aria-label');
+      if (/new (tab|window)/i.test(a.textContent + ' ' + (lbl || ''))) return;
+      if (lbl) { a.setAttribute('aria-label', lbl + ' (opens in a new tab)'); return; }
+      var s = document.createElement('span'); s.className = 'sr-only'; s.textContent = ' (opens in a new tab)'; a.appendChild(s);
+    });
+  });
+}
