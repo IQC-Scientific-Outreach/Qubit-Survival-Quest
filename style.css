@@ -917,7 +917,10 @@ h1{
   border-color: var(--danger);
 }
 .hand-card.lost-card:hover{ border-color: var(--lost-card-hover); box-shadow: var(--card-shadow), 0 0 0 3px rgba(var(--danger-rgb),0.25); }
-.lost-text{ font-size: 26px; font-weight: 700; color: var(--danger); }
+.lost-text{ font-size: 26px; font-weight: 700; color: var(--danger); text-align: center; }
+/* Split Decks after a loss: four "Start New Game" cards, one per hand slot,
+   across the same width as the split hand. */
+.hand.hand-lost-split{ grid-template-columns: repeat(4, minmax(0, 1fr)); max-width: 1000px; }
 
 /* ===================== MOTION ===================== */
 
@@ -1081,6 +1084,8 @@ h1{
   .card-key{ top: 5px; left: 6px; font-size: 10px; padding: 0 4px; }
   .card-name{ font-size: 14px; }
   .lost-text{ font-size: 22px; }
+  .hand.hand-lost-split{ gap: 6px; }
+  .hand-lost-split .lost-text{ font-size: 16px; }
 }
 
 /* Tall portrait phones have room to spare: bigger hand cards. */
@@ -1199,7 +1204,7 @@ h1{
   .is-fullscreen .history-strip{ min-height: 0; padding: 3px 4px; }
   .is-fullscreen .hand-panel{ flex-shrink: 0; gap: 0.8vh; }
   .is-fullscreen .hand{ --tile: clamp(40px, min(11vw, 10vh), 130px); max-width: min(780px, 100vh * 1.15); }
-  .is-fullscreen .hand.hand-split{ max-width: min(1000px, 100vh * 1.5); }
+  .is-fullscreen .hand.hand-split, .is-fullscreen .hand.hand-lost-split{ max-width: min(1000px, 100vh * 1.5); }
   .is-fullscreen .hand-card{ min-height: 0; padding: 2.4vh 12px 1.6vh; gap: 1.4vh; }
 }
 /* Short screens (660px or less) in full screen: drop the hand's
