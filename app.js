@@ -793,10 +793,14 @@ function startRun(){
 // Plays hand card `idx` (0-2, or 0-3 in Split Decks), or starts a new run
 // if the qubit was lost. The outcome, including any randomness, is decided
 // immediately; the animation (if enabled) only reveals it.
+// After a loss the hand shows one "Start New Game" card per hand slot: three
+// in Mixed Deck, four in Split Decks (so keys 1-4 all restart there).
+function lostCardCount(){ return isSplit() ? 4 : 3; }
+
 function playCard(idx){
   if (!game || game.busy) return;
   if (game.phase === 'lost'){
-    if (Number.isInteger(idx) && idx >= 0 && idx < 3){ SFX.cardFlip(); startRun(); }
+    if (Number.isInteger(idx) && idx >= 0 && idx < lostCardCount()){ SFX.cardFlip(); startRun(); }
     return;
   }
   // Only ever a hand slot (buttons / keys 1-4) that holds a card.
@@ -1315,7 +1319,8 @@ function renderHistory(){
   strip.scrollLeft = strip.scrollWidth;
 }
 
-// The hand (or three "Start New Game" cards after a loss). Mixed Deck: three
+// The hand (or "Start New Game" cards after a loss: three in Mixed Deck, four
+// in Split Decks, one per hand slot). Mixed Deck: three
 // cards in a row. Split Decks: four in a row, as two labelled docks:
 // projectors (slots 0-1) on the left, gates (slots 2-3) on the right; an
 // empty gate slot is a disabled placeholder saying how to earn a gate back.
@@ -1333,9 +1338,9 @@ function renderHand(opts){
       '<span class="card-key" aria-hidden="true">' + (i + 1) + '</span>' + GHOST_TILE +
       '<span class="card-name">' + t.earn + '</span></button>';
   const split = isSplit() && game.phase !== 'lost';
-  hand.className = 'hand' + (split ? ' hand-split' : '');
+  hand.className = 'hand' + (split ? ' hand-split' : '') + (game.phase === 'lost' && isSplit() ? ' hand-lost-split' : '');
   if (game.phase === 'lost'){
-    hand.innerHTML = [0, 1, 2].map(i =>
+    hand.innerHTML = Array.from({ length: lostCardCount() }, (_, i) => i).map(i =>
       '<button type="button" class="hand-card lost-card" data-idx="' + i + '" aria-label="Start new game" aria-keyshortcuts="' + (i + 1) + '"><span class="card-key" aria-hidden="true">' + (i + 1) + '</span>' +
       '<span class="lost-text">Start New Game</span></button>').join('');
   } else if (split){
